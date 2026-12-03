@@ -2221,13 +2221,13 @@ setInterval(fetchFreshAccountConfig, 15000);
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এখানে ইউজারের তথ্য বসান
   var USER = {
-    loggedIn: false,          // লগইন থাকলে true
-    name: '',                 // যেমন: 'MD EACIN 69'
-    email: '',                // যেমন: 'eacin69x@gmail.com'
-    avatar: ''                // প্রোফাইল ছবির লিংক (ফাঁকা থাকলে ডিফল্ট আইকন)
+    loggedIn: !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')),
+    name: (function(){try{var u=JSON.parse(localStorage.getItem('ffx_user')||'null');return u&&u.name||'';}catch(e){return ''}})(),
+    email: (function(){try{var u=JSON.parse(localStorage.getItem('ffx_user')||'null');return u&&u.email||'';}catch(e){return ''}})(),
+    avatar: (function(){try{var u=JSON.parse(localStorage.getItem('ffx_user')||'null');return u&&(u.picture||u.avatar)||'';}catch(e){return ''}})()
   };
   var LOGIN_URL = '#login';
-  var LOGOUT_URL = '#';
+  var LOGOUT_URL = '/auth/logout';
 
   var panel = document.getElementById('accPanel');
   var navLinks = [].slice.call(document.querySelectorAll('nav.nav a'));
@@ -2308,7 +2308,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var home=document.getElementById('homeView'), ff=document.getElementById('ffView'), foot=document.getElementById('siteFooter');
@@ -2342,7 +2342,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   var buy=document.getElementById('buyBtn'), warn=document.getElementById('loginWarn');
   function upd(){
     document.getElementById('needAmt').textContent=sel.price;
-    if(isLoggedIn){warn.style.display='none';buy.textContent='অর্ডার করুন';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';buy.textContent='অর্ডার করুন';buy.href='#';}
     else{warn.style.display='flex';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   document.querySelectorAll('#pkGrid .pk').forEach(function(b){
@@ -2368,7 +2368,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=document.getElementById('uid').value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -2384,7 +2384,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2403,7 +2403,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   function upd(){
     document.getElementById('uidNeed').textContent=sel.price;
     document.getElementById('uidBal').textContent=BALANCE.toFixed(2);
-    if(isLoggedIn){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
     else{warn.style.display='flex';balRow.style.display='none';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   var balRow=document.getElementById('uidBalRow'), rf=document.getElementById('uidRf');
@@ -2452,7 +2452,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=inp.value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -2467,7 +2467,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2486,7 +2486,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   function upd(){
     document.getElementById('wmNeed').textContent=sel.price;
     document.getElementById('wmBal').textContent=BALANCE.toFixed(2);
-    if(isLoggedIn){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
     else{warn.style.display='flex';balRow.style.display='none';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   var balRow=document.getElementById('wmBalRow'), rf=document.getElementById('wmRf');
@@ -2535,7 +2535,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=inp.value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -2550,7 +2550,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2569,7 +2569,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   function upd(){
     document.getElementById('wlNeed').textContent=sel.price;
     document.getElementById('wlBal').textContent=BALANCE.toFixed(2);
-    if(isLoggedIn){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
     else{warn.style.display='flex';balRow.style.display='none';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   var balRow=document.getElementById('wlBalRow'), rf=document.getElementById('wlRf');
@@ -2618,7 +2618,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=inp.value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -2633,7 +2633,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2652,7 +2652,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   function upd(){
     document.getElementById('luNeed').textContent=sel.price;
     document.getElementById('luBal').textContent=BALANCE.toFixed(2);
-    if(isLoggedIn){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
     else{warn.style.display='flex';balRow.style.display='none';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   var balRow=document.getElementById('luBalRow'), rf=document.getElementById('luRf');
@@ -2701,7 +2701,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=inp.value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -2716,7 +2716,7 @@ setInterval(fetchFreshAccountConfig, 15000);
 // ==========================================
 (function(){
   // লগইন সিস্টেম যুক্ত করলে এটা true করে দিন
-  var isLoggedIn=false;
+  var isLoggedIn = !!(typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'));
   var LOGIN_URL='#login';
 
   var BALANCE=0;          // ইউজারের ওয়ালেট ব্যালেন্স (ব্যাকএন্ড থেকে বসান)
@@ -2735,7 +2735,7 @@ setInterval(fetchFreshAccountConfig, 15000);
   function upd(){
     document.getElementById('inNeed').textContent=sel.price;
     document.getElementById('inBal').textContent=BALANCE.toFixed(2);
-    if(isLoggedIn){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
+    if(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user'))){warn.style.display='none';balRow.style.display='flex';buy.textContent='Buy Now';buy.href='#';}
     else{warn.style.display='flex';balRow.style.display='none';buy.textContent='Login';buy.href=LOGIN_URL;}
   }
   var balRow=document.getElementById('inBalRow'), rf=document.getElementById('inRf');
@@ -2784,7 +2784,7 @@ setInterval(fetchFreshAccountConfig, 15000);
     pn.innerHTML='<svg class="i"><use href="#chk"/></svg>আইডি: '+uid;
   };
   buy.addEventListener('click',function(e){
-    if(!isLoggedIn){ if(LOGIN_URL==='#')e.preventDefault(); return; }
+    if(!(isLoggedIn || (typeof localStorage!=='undefined' && localStorage.getItem('ffx_user')))){ if(LOGIN_URL==='#')e.preventDefault(); return; }
     e.preventDefault();
     var uid=inp.value.trim();
     if(!sel.name){toast('আগে একটি রিচার্জ প্যাকেজ সিলেক্ট করুন');return;}
@@ -3277,8 +3277,9 @@ setInterval(fetchFreshAccountConfig, 15000);
 // 16. LOGIN PAGE
 // ==========================================
 (function(){
-  // Google লগইন সিস্টেম যুক্ত করলে এখানে আপনার লিংক বসান (যেমন: '/auth/google')
-  var GOOGLE_LOGIN_URL = '#';
+  // Google লগইন: Render-এর server.js-এর /auth/google রুটে যাবে।
+  // Secret কখনো এই HTML ফাইলে বসাবেন না — সেটা শুধু সার্ভারে থাকে।
+  var GOOGLE_LOGIN_URL = '/auth/google';
   var panel=document.getElementById('accPanel');
   function sync(){
     if(location.hash==='#login'){
@@ -3338,6 +3339,39 @@ setInterval(fetchFreshAccountConfig, 15000);
     }
   }
   window.addEventListener('hashchange',sync); sync();
+})();
+</script>
+
+<script>
+// ==========================================
+// 18. GOOGLE LOGIN — RENDER BACKEND (server.js)
+// ==========================================
+// 'Continue with Google' চাপলে /auth/google-এ যায়, Google থেকে ফিরে
+// /api/me থেকে নাম/ইমেইল/ছবি এনে setProfile-এ বসানো হয়।
+// Secret এই ফাইলে নেই — সেটা শুধু Render-এর Environment-এ থাকে।
+(function(){
+  function toast(m){ var el=document.getElementById('toast'); if(!el) return; el.textContent=m; el.classList.add('show'); setTimeout(function(){ el.classList.remove('show'); }, 2600); }
+  function applyUser(u){
+    try{ localStorage.setItem('ffx_user', JSON.stringify(u)); }catch(e){}
+    if(typeof window.setProfile==='function'){
+      window.setProfile({loggedIn:true, name:u.name||'', email:u.email||'', avatar:u.picture||u.avatar||'', verified:true, balance:0, orders:0, codes:0});
+    }
+    var n=document.getElementById('accName'); if(n && u.name) n.textContent='Hi, '+u.name;
+    var m=document.getElementById('accMail'); if(m && u.email) m.textContent=u.email;
+    var lo=document.getElementById('accLo'); if(lo){ var s=lo.querySelector('span'); if(s) s.textContent='Logout'; }
+    var lt=document.getElementById('acLoTx'); if(lt) lt.textContent='Logout';
+    var an=document.getElementById('acName'); if(an && u.name) an.textContent=u.name;
+    var am=document.getElementById('acMail'); if(am && u.email) am.textContent=u.email;
+  }
+  fetch('/api/me',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.loggedIn && d.user){
+      applyUser(d.user);
+      if(location.hash==='#login'){ toast('Google দিয়ে লগইন হয়েছে'); location.hash='account'; }
+      window.dispatchEvent(new Event('hashchange'));
+    } else {
+      try{ localStorage.removeItem('ffx_user'); }catch(e){}
+    }
+  }).catch(function(){ /* backend না থাকলে (শুধু HTML খুললে) লগইন কাজ করবে না — server.js চালাতে হবে */ });
 })();
 </script>
 </body>
